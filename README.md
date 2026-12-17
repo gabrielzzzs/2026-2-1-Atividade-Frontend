@@ -15,11 +15,11 @@
 - [x] 3. Criar um projeto next configurando para biome, typescript, tailwindcss
 - [x] 4. Adicionar a lib [shadcnui](https://ui.shadcn.com/)
 - [x] 5. Commit com mensagem "criado e configurado app inicial"
-- [ ] 6. Modificar a tela inicial com as seguintes informações
-  - [ ] Nome do aluno (`/src/app/page.tsx`)
-  - [ ] Modificar o título e o ícone da aplicação (`/src/app/layout.tsx`)
-  - [ ] Adicionar link para a página de login
-  - [ ] Commit com a mensagem "Modificado tela e layout inicial"
+- [x] 6. Modificar a tela inicial com as seguintes informações
+  - [x] Nome do aluno (`/src/app/page.tsx`)
+  - [x] Modificar o título e o ícone da aplicação (`/src/app/layout.tsx`)
+  - [x] Adicionar link para a página de login
+  - [x] Commit com a mensagem "Modificado tela e layout inicial"
 - [ ] 7. Adicionar tela de autenticação
   - [ ] Criar página `/src/app/auth/page.tsx`)
   - [ ] Adicionar formulário de autenticação
