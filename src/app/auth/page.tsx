@@ -136,9 +136,9 @@ export default function AuthPage() {
           </p>
           <div className="mt-10 border-l-2 border-[#d6b17c] pl-5">
             <p className="font-serif text-xl italic text-[#526458]">
-              “Conhecer a si mesmo é o começo de toda sabedoria.”
+              “O sertanejo é, antes de tudo, um forte.”
             </p>
-            <p className="mt-3 text-xs text-[#8b928c]">Aristóteles</p>
+            <p className="mt-3 text-xs text-[#8b928c]">Euclides da Cunha</p>
           </div>
         </section>
 

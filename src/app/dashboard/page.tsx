@@ -34,8 +34,12 @@ import {
   getAuthenticatedUser,
 } from "@/lib/auth";
 import {
+  brazilianAuthors,
+  brazilianQuotes,
+  getBrazilianAuthor,
   getStoredAuthors,
   getStoredQuotes,
+  isBrazilianQuote,
   isQuotesResponse,
   type Quote,
   saveQuotes,
@@ -59,6 +63,7 @@ export default function DashboardPage() {
     setLoadError("");
 
     try {
+      const savedQuotes = getStoredQuotes();
       const response = await fetch("https://dummyjson.com/quotes?limit=30");
       const result: unknown = await response.json();
 
@@ -72,26 +77,30 @@ export default function DashboardPage() {
         throw new Error("O serviço de citações retornou dados inválidos.");
       }
 
-      saveQuotes(result.quotes);
-      setQuotes(result.quotes);
+      const apiBrazilianQuotes = result.quotes.filter(isBrazilianQuote);
+      const collection =
+        apiBrazilianQuotes.length > 0
+          ? apiBrazilianQuotes
+          : (savedQuotes ?? brazilianQuotes);
+
+      saveQuotes(collection);
+      setQuotes(collection);
       setAuthors(getStoredAuthors());
     } catch (error) {
       const savedQuotes = getStoredQuotes();
-      if (savedQuotes) {
-        setQuotes(savedQuotes);
-        setAuthors(getStoredAuthors());
-        setLoadError(
-          error instanceof Error
-            ? `Não foi possível atualizar as citações. Exibindo a cópia local: ${error.message}`
-            : "Não foi possível atualizar as citações. Exibindo a cópia local.",
-        );
-      } else {
-        setLoadError(
-          error instanceof Error
-            ? `Não foi possível carregar as citações: ${error.message}`
-            : "Não foi possível carregar as citações. Tente novamente.",
-        );
+      const fallbackQuotes = savedQuotes ?? brazilianQuotes;
+      setQuotes(fallbackQuotes);
+      setAuthors(getStoredAuthors());
+
+      if (savedQuotes === null) {
+        saveQuotes(fallbackQuotes);
       }
+
+      setLoadError(
+        error instanceof Error
+          ? `Não foi possível atualizar as citações brasileiras. Exibindo a cópia local: ${error.message}`
+          : "Não foi possível atualizar as citações brasileiras. Exibindo a cópia local.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -160,9 +169,10 @@ export default function DashboardPage() {
 
     const normalizedQuote = quoteText.trim();
     const normalizedAuthor = quoteAuthor.trim();
-    if (normalizedQuote.length < 2 || normalizedAuthor.length < 2) {
+    const brazilianAuthor = getBrazilianAuthor(normalizedAuthor);
+    if (normalizedQuote.length < 2 || !brazilianAuthor) {
       setFormError(
-        "Informe uma frase e um nome de autor com pelo menos 2 caracteres.",
+        "Informe a frase e escolha um dos autores brasileiros sugeridos.",
       );
       return;
     }
@@ -171,13 +181,13 @@ export default function DashboardPage() {
     if (editingId !== null) {
       updatedQuotes = quotes.map((quote) =>
         quote.id === editingId
-          ? { ...quote, quote: normalizedQuote, author: normalizedAuthor }
+          ? { ...quote, quote: normalizedQuote, author: brazilianAuthor }
           : quote,
       );
     } else {
       const nextId = Math.min(0, ...quotes.map((quote) => quote.id)) - 1;
       updatedQuotes = [
-        { id: nextId, quote: normalizedQuote, author: normalizedAuthor },
+        { id: nextId, quote: normalizedQuote, author: brazilianAuthor },
         ...quotes,
       ];
     }
@@ -258,7 +268,7 @@ export default function DashboardPage() {
           <div>
             <p className="flex items-center gap-2 text-xs font-medium tracking-[0.15em] text-[#668071] uppercase">
               <Sparkles aria-hidden="true" className="size-3.5" />
-              Espaço de inspiração
+              Citações brasileiras
             </p>
             <h1 className="mt-3 font-serif text-4xl tracking-[-0.04em] sm:text-5xl">
               Suas citações
@@ -416,7 +426,7 @@ export default function DashboardPage() {
                     htmlFor="author"
                     className="flex items-center text-sm font-medium text-[#39433c]"
                   >
-                    Autor
+                    Autor brasileiro
                   </label>
                   <Input
                     id="author"
@@ -426,16 +436,18 @@ export default function DashboardPage() {
                     list="quote-authors"
                     value={quoteAuthor}
                     onChange={(event) => setQuoteAuthor(event.target.value)}
-                    placeholder="Nome do autor"
+                    placeholder="Escolha um autor brasileiro"
                     className="h-11 rounded-xl border-[#e0e4df] px-3.5"
                   />
                   <datalist id="quote-authors">
-                    {authors.map((author) => (
-                      <option key={author} value={author} />
-                    ))}
+                    {[...new Set([...authors, ...brazilianAuthors])].map(
+                      (author) => (
+                        <option key={author} value={author} />
+                      ),
+                    )}
                   </datalist>
                   <p className="text-xs leading-5 text-[#8a918b]">
-                    Autores já usados aparecem como sugestão.
+                    Use um dos nomes brasileiros da lista de sugestões.
                   </p>
                 </div>
 
@@ -482,8 +494,8 @@ export default function DashboardPage() {
         </div>
 
         <footer className="mt-12 border-t border-[#e5e6df] pt-5 text-xs text-[#929992]">
-          Citações fornecidas por DummyJSON · Sua coleção é salva neste
-          navegador
+          DummyJSON consultado e filtrado para autores brasileiros · Coleção
+          salva neste navegador
         </footer>
       </div>
     </main>

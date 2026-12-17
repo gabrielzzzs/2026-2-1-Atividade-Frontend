@@ -29,7 +29,7 @@ export default function Home() {
         <div className="max-w-2xl">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dce3db] bg-white/70 px-4 py-2 text-xs font-medium tracking-[0.14em] text-[#527462] uppercase">
             <span className="size-1.5 rounded-full bg-[#628b70]" />
-            Um espaço para boas ideias
+            Grandes vozes brasileiras
           </p>
           <h1 className="text-5xl leading-[1.08] font-medium tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             Palavras que ficam.
@@ -63,12 +63,14 @@ export default function Home() {
               className="size-8 fill-[#d2aa70] text-[#d2aa70]"
             />
             <blockquote className="mt-8 font-serif text-3xl leading-snug tracking-[-0.025em] sm:text-4xl">
-              “A jornada de mil milhas começa com um único passo.”
+              “Ao vencedor, as batatas!”
             </blockquote>
             <div className="mt-10 flex items-center justify-between border-t border-white/15 pt-5">
               <div>
-                <p className="text-sm font-medium">Lao Tzu</p>
-                <p className="mt-1 text-xs text-white/55">Filósofo chinês</p>
+                <p className="text-sm font-medium">Machado de Assis</p>
+                <p className="mt-1 text-xs text-white/55">
+                  Escritor brasileiro
+                </p>
               </div>
               <span className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/65">
                 01 / 01
