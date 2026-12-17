@@ -29,14 +29,14 @@
   - [x] Armazene localmente os dados do usuário
   - [x] Redirecione para uma página de dashboard, ainda não criada `/dashboard`
   - [x] Commit com a mensagem "Criado o login"
-- [ ] 8. criar a tela de dashboard
-  - [ ] Criar página `/src/app/dashboard/page.tsx`)
-  - [ ] Verifique se usuário esta conectado (pode usar middleware.ts)
-  - [ ] Liste os _quotes_ (frases célebres, citações ou ditados) usando o dummyjson (ver documentação https://dummyjson.com/docs/quotes). Cada item deve ter a possibilidade de editar, ver formulário abaixo.
-  - [ ] Crie um formulário para seguir o ciclo de CRUD (criar, atualizar e apagar).
-  - [ ] Verifique / valide frase e autor.
-  - [ ] Armazene localmente os autores para facilitar a digitação no formulário acima.
-  - [ ] Commit com a mensagem "Criado de frases"
+- [x] 8. criar a tela de dashboard
+  - [x] Criar página `/src/app/dashboard/page.tsx`
+  - [x] Verifique se usuário esta conectado (pode usar middleware.ts)
+  - [x] Liste os _quotes_ (frases célebres, citações ou ditados) usando o dummyjson (ver documentação https://dummyjson.com/docs/quotes). Cada item deve ter a possibilidade de editar, ver formulário abaixo.
+  - [x] Crie um formulário para seguir o ciclo de CRUD (criar, atualizar e apagar).
+  - [x] Verifique / valide frase e autor.
+  - [x] Armazene localmente os autores para facilitar a digitação no formulário acima.
+  - [x] Commit com a mensagem "Criado de frases"
 - [ ] 9. Publicar projeto no repositório do github
 
 **Lembretes**
