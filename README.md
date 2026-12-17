@@ -7,14 +7,14 @@
   3. Consumo de API fake (dummyjson)
 - **Público alvo**: alunos da disciplina de [POS](https://github.com/infoweb-pos/) do curso de [Infoweb](https://diatinf.ifrn.edu.br/cursos/tecnico-em-informatica-para-internet/) na [DIATINF](https://diatinf.ifrn.edu.br/) no [CNAT-IFRN](https://portal.ifrn.edu.br/campus/natalcentral/)
 - **Professor**: [L A Minora](https://github.com/leonardo-minora/)
-- **Aluno**: FIXME
+- **Aluno**: Gabriel Carrilho da Silva
 - **Data de entrega**: por causa da festividade do aniversário de Amanda, dia 29/06/2026
 ## Checklist (passo a passo da tarefa)
-- [ ] 1. Fork desse repositório
-- [ ] 2. Colocar o nome nesse arquivo `README.md`, substituindo FIXME por seu nome na linha 10
-- [ ] 3. Criar um projeto next configurando para biome, typescript, tailwindcss
-- [ ] 4. Adicionar a lib [shadcnui](https://ui.shadcn.com/)
-- [ ] 5. Commit com mensagem "criado e configurado app inicial"
+- [x] 1. Fork desse repositório
+- [x] 2. Colocar o nome nesse arquivo `README.md`, substituindo FIXME por seu nome na linha 10
+- [x] 3. Criar um projeto next configurando para biome, typescript, tailwindcss
+- [x] 4. Adicionar a lib [shadcnui](https://ui.shadcn.com/)
+- [x] 5. Commit com mensagem "criado e configurado app inicial"
 - [ ] 6. Modificar a tela inicial com as seguintes informações
   - [ ] Nome do aluno (`/src/app/page.tsx`)
   - [ ] Modificar o título e o ícone da aplicação (`/src/app/layout.tsx`)
@@ -27,7 +27,7 @@
   - [ ] Verifique / valide apelido e senha
   - [ ] Autentique usando o dummyjson (ver documentação em https://dummyjson.com/docs/auth)
   - [ ] Armazene localmente os dados do usuário
-  - [ ] Redirecione para uma página de dashboard, ainda não criada `/dasboard`
+  - [ ] Redirecione para uma página de dashboard, ainda não criada `/dashboard`
   - [ ] Commit com a mensagem "Criado o login"
 - [ ] 8. criar a tela de dashboard
   - [ ] Criar página `/src/app/dashboard/page.tsx`)
